@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koko Miner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .container {
+            text-align: center;
+        }
+.info {
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .upgrade-btn {
+            background-color: #f39c12;
+            margin-top: 10px;
+        }
+        .upgrade-btn:hover {
+            background-color: #e67e22;
+        }
+.upgrade-section {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Koko Miner</h1>
+        <p>Mine for resources and earn money!</p>
+        <div class="info">
+            <p><strong>Coins:</strong> <span id="coinCount">0</span></p>
+            <p><strong>Resources mined:</strong> <span id="resourcesMined">0</span></p>
+        </div>
+        <button class="btn" id="mineButton">Mine!</button>
+
+        <div class="upgrade-section">
+            <h2>Upgrades</h2>
+            <button class="btn upgrade-btn" id="upgradeButton" disabled>Upgrade Tool (100 Coins)</button>
+        </div>
+    </div>
+
+    <script>
+        let coins = 0;
+        let resourcesMined = 0;
+        let minePower = 1;
+
+        const mineButton = document.getElementById('mineButton');
+        const coinCountDisplay = document.getElementById('coinCount');
+        const resourcesMinedDisplay = document.getElementById('resourcesMined');
+        const upgradeButton = document.getElementById('upgradeButton');
+
+        mineButton.addEventListener('click', function() {
+            // Simulate mining action
+            resourcesMined += minePower;
+            coins += minePower * 10; // Earn coins based on the power of the mine tool
+ updateDisplay();
+        });
+
+        upgradeButton.addEventListener('click', function() {
+            if (coins >= 100) {
+                coins -= 100;
+                minePower += 1;
+                updateDisplay();
+                checkUpgradeAvailability();
+  }
+        });
+
+        function updateDisplay() {
+            coinCountDisplay.textContent = coins;
+            resourcesMinedDisplay.textContent = resourcesMined;
+        }
+
+        function checkUpgradeAvailability() {
+            if (coins >= 100) {
+                upgradeButton.disabled = false;
+            } else {
+                upgradeButton.disabled = true;
+            }
+        }
+
+        // Initial check to disable upgrade if player doesn't have enough coins
+        checkUpgradeAvailability();
+    </script>
+
+</body>
+</html>
